@@ -1,0 +1,118 @@
+<div class="demo-container">
+  <h1>ngx-mat-searchable-select</h1>
+  <p class="subtitle">Angular Material Select with infinite scroll, search, and static data support</p>
+
+  <div class="toolbar">
+    <button mat-stroked-button color="warn" (click)="resetAll()">Reset all forms</button>
+  </div>
+
+  <mat-tab-group animationDuration="200ms">
+    <!-- Tab 1: Static items -->
+    <mat-tab label="Static Items">
+      <mat-card class="demo-card">
+        <mat-card-header>
+          <mat-card-title>Static items (no backend)</mat-card-title>
+          <mat-card-subtitle>
+            Pass an array directly via <code>[staticItems]</code> — no dataSource needed.
+            Try searching for "Lon" or "Par".
+          </mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <ngx-mat-searchable-select
+            [parentForm]="staticForm"
+            [config]="staticConfig"
+            [staticItems]="cities"
+            (selectionChange)="onCitySelect($event)"
+          />
+          @if (selectedCity) {
+            <p class="result">Selected city id: <strong>{{ selectedCity }}</strong></p>
+          }
+          <p class="form-value">Form value: {{ staticForm.value | json }}</p>
+        </mat-card-content>
+      </mat-card>
+    </mat-tab>
+
+    <!-- Tab 2: Mock data source -->
+    <mat-tab label="Mock DataSource">
+      <mat-card class="demo-card">
+        <mat-card-header>
+          <mat-card-title>MockSearchableSelectDataSource</mat-card-title>
+          <mat-card-subtitle>
+            Uses the built-in mock that simulates server pagination + search.
+            Initial page loads 5 items; scroll down to load more.
+          </mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <ngx-mat-searchable-select
+            [parentForm]="mockForm"
+            [config]="mockConfig"
+            (selectionChange)="onLanguageSelect($event)"
+          />
+          @if (selectedLanguage) {
+            <p class="result">Selected language id: <strong>{{ selectedLanguage }}</strong></p>
+          }
+          <p class="form-value">Form value: {{ mockForm.value | json }}</p>
+        </mat-card-content>
+      </mat-card>
+    </mat-tab>
+
+    <!-- Tab 3: Edit mode -->
+    <mat-tab label="Edit Mode">
+      <mat-card class="demo-card">
+        <mat-card-header>
+          <mat-card-title>Edit mode with pre-selected value</mat-card-title>
+          <mat-card-subtitle>
+            Prague (id: 8) is pre-selected and shown even if not on the first loaded page.
+            Open the dropdown to see it.
+          </mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <ngx-mat-searchable-select
+            [parentForm]="editForm"
+            [config]="editConfig"
+          />
+          <p class="form-value">Form value: {{ editForm.value | json }}</p>
+        </mat-card-content>
+      </mat-card>
+    </mat-tab>
+
+    <!-- Tab 4: Multiple selection -->
+    <mat-tab label="Multiple Select">
+      <mat-card class="demo-card">
+        <mat-card-header>
+          <mat-card-title>Multiple selection</mat-card-title>
+          <mat-card-subtitle>
+            Set <code>multiple: true</code> to allow selecting several items at once.
+          </mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <ngx-mat-searchable-select
+            [parentForm]="multiForm"
+            [config]="multiConfig"
+          />
+          <p class="form-value">Form value: {{ multiForm.value | json }}</p>
+        </mat-card-content>
+      </mat-card>
+    </mat-tab>
+
+    <!-- Tab 5: Non-searchable -->
+    <mat-tab label="No Search">
+      <mat-card class="demo-card">
+        <mat-card-header>
+          <mat-card-title>Non-searchable select</mat-card-title>
+          <mat-card-subtitle>
+            Set <code>searchable: false</code> to hide the search box inside the dropdown.
+          </mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <ngx-mat-searchable-select
+            [parentForm]="simpleForm"
+            [config]="simpleConfig"
+            [staticItems]="cities"
+          />
+          <p class="form-value">Form value: {{ simpleForm.value | json }}</p>
+        </mat-card-content>
+      </mat-card>
+    </mat-tab>
+  </mat-tab-group>
+</div>

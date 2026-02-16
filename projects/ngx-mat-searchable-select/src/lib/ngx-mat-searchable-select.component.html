@@ -1,0 +1,75 @@
+<mat-form-field style="width: 100%" [formGroup]="parentForm()">
+  <mat-label>{{ config().option.label }}</mat-label>
+
+  <mat-select
+    matSelectInfiniteScroll
+    (infiniteScroll)="fetchNextPage()"
+    [required]="config().option.isRequired"
+    [complete]="isScrollComplete()"
+    [formControlName]="config().option.formControlName"
+    (selectionChange)="onSelectionChange($event)"
+    (valueChange)="onValueChange($event)"
+    (closed)="onPanelClosed()"
+    [multiple]="config().multiple ?? false"
+  >
+    @if (config().searchable !== false) {
+      <div style="padding: 8px 16px 0; position: sticky; top: 0;  z-index: 1;" [formGroup]="searchForm">
+        <mat-form-field style="width: 100%">
+          <mat-icon matPrefix style="margin-right: 8px; color: rgba(0,0,0,.54)">search</mat-icon>
+          <input
+            matInput
+            formControlName="searchTerm"
+            (input)="onSearchInput()"
+            placeholder="Type to search..."
+            autocomplete="off"
+            style="padding: 4px 0;"
+          />
+          @if (searchForm.get('searchTerm')?.value) {
+            <button
+              mat-icon-button
+              matSuffix
+              aria-label="Clear"
+              (click)="resetSearch()"
+            >
+              <mat-icon>close</mat-icon>
+            </button>
+          }
+        </mat-form-field>
+      </div>
+    }
+
+    @if (showEditOption()) {
+      <mat-option [value]="config().option.currentId">
+        {{ config().option.currentLabel }}
+      </mat-option>
+    }
+
+    @for (item of items(); track item['id']) {
+      <mat-option [value]="item['id']">
+        {{ getDisplayLabel(item) }}
+      </mat-option>
+    }
+
+    @if (isLoading()) {
+      <mat-option disabled>Loading...</mat-option>
+    }
+
+    @if (noItemsFound()) {
+      <mat-option disabled>
+        <span style="color: rgba(0,0,0,.54); font-style: italic;">No items found</span>
+      </mat-option>
+    }
+  </mat-select>
+
+  @if (config().option.svgIcon) {
+    <mat-icon class="icon-size-5 text-primary" matPrefix [svgIcon]="config().option.svgIcon!"></mat-icon>
+  } @else if (config().option.fontIcon) {
+    <mat-icon class="icon-size-5 text-primary" matPrefix>{{ config().option.fontIcon }}</mat-icon>
+  }
+
+  @if (parentForm().get(config().option.formControlName)?.hasError('required')) {
+    <mat-error>
+      {{ config().option.label }} is required
+    </mat-error>
+  }
+</mat-form-field>
